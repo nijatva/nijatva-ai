@@ -33,7 +33,7 @@ jobs:
           gradle :signature:publishToMavenLocal --no-daemon --console=plain
 
       - name: Permissions guard
-        run: ./scripts/check-permissions.sh
+        run: bash scripts/check-permissions.sh
 
       - name: Signing material
         env:
@@ -61,7 +61,7 @@ jobs:
         run: gradle assembleRelease --no-daemon --console=plain
 
       - name: No Play Services in the dex
-        run: ./scripts/check-no-gms.sh "$(ls app/build/outputs/apk/release/*.apk | head -1)"
+        run: bash scripts/check-no-gms.sh "$(ls app/build/outputs/apk/release/*.apk | head -1)"
 
       - name: Refuse a debuggable build
         run: |

@@ -32,7 +32,7 @@ jobs:
           gradle :signature:publishToMavenLocal --no-daemon --console=plain
 
       - name: Permissions guard
-        run: ./scripts/check-permissions.sh
+        run: bash scripts/check-permissions.sh
 
       - name: Unit tests
         run: gradle test --no-daemon --console=plain
@@ -41,7 +41,7 @@ jobs:
         run: gradle assembleDebug --no-daemon --console=plain
 
       - name: No Play Services in the dex
-        run: ./scripts/check-no-gms.sh "$(ls app/build/outputs/apk/debug/*.apk | head -1)"
+        run: bash scripts/check-no-gms.sh "$(ls app/build/outputs/apk/debug/*.apk | head -1)"
 
       - name: Keep the APK
         uses: actions/upload-artifact@v4
