@@ -80,6 +80,8 @@ public class ChatActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsReady;
     private String pendingImage;
+    /** Set when the photo was picked for its text, not as an attachment. */
+    private boolean readTextFromPhoto;
     private String threadId = newThreadId();
     private String pendingExport;
     private EditText threadSearch;
@@ -1407,6 +1409,14 @@ public class ChatActivity extends Activity {
                         pickFile();
                     }
                 }));
+        sheet.addView(sheetRow(R.drawable.ic_image, getString(R.string.read_text), new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                holder[0].dismiss();
+                readTextFromPhoto = true;
+                pickPhoto();
+            }
+        }));
         sheet.addView(sheetRow(R.drawable.ic_plug, getString(R.string.plugins),
                 new View.OnClickListener() {
                     @Override
@@ -1491,6 +1501,25 @@ public class ChatActivity extends Activity {
         } catch (Exception e) {
             toast(getString(R.string.camera_failed));
         }
+    }
+
+    /**
+     * Sends the attached photo with a transcription instruction. This is the only way to read text
+     * out of an image in this build: on-device OCR is not linked, and the suite's index refuses any
+     * APK that carries Google Play Services, which is what ML Kit would pull in.
+     */
+    private void transcribePendingImage() {
+        if (pendingImage == null) {
+            return;
+        }
+        if (!(EngineRouter.forCurrentEngine(this) instanceof CloudAssistant)) {
+            toast(getString(R.string.read_text_needs_cloud));
+            return;
+        }
+        input.setText(getString(R.string.read_text_ask));
+        input.setSelection(input.getText().length());
+        setMode(Mode.CHAT);
+        send();
     }
 
     private void pickPhoto() {
@@ -1636,6 +1665,12 @@ public class ChatActivity extends Activity {
             Uri uri = data.getData();
             if (uri != null) {
                 setPendingImage(ImageUtil.dataUrl(this, uri));
+                if (readTextFromPhoto) {
+                    readTextFromPhoto = false;
+                    transcribePendingImage();
+                }
+            } else {
+                readTextFromPhoto = false;
             }
             return;
         }

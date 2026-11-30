@@ -1,7 +1,7 @@
 # Nijatva AI
 
 **A text assistant for Android that can run three ways: built-in rules, a model you download once,
-or your own cloud key.** `com.nijatva.ai` · minSdk 26 · v0.20.0
+or your own cloud key.** `com.nijatva.ai` · minSdk 26 · v0.22.0
 
 Part of the [Nijatva](https://nijatva.github.io) suite: small, single-purpose apps without
 Google Play Services, accounts, ads or analytics.
@@ -313,21 +313,11 @@ No AndroidX, no Kotlin, no Compose, no database, no image loader.
 
 ### Adding the GMS guard
 
-`no-gms-check` is not published yet. Until it is, clone it beside this project and apply it as an
-included build:
-
-```kotlin
-// settings.gradle.kts
-includeBuild("../no-gms-check")
-```
-
-```kotlin
-// app/build.gradle.kts
-plugins {
-    id("com.android.application")
-    id("in.nijatva.no-gms-check")
-}
-```
+**The guard lives in this repository now.** The suite's `no-gms-check` plugin and `nijatva-guard`
+were removed, so the rule is enforced here instead: `scripts/check-no-gms.sh` unzips the APK and
+fails if the dex carries `com/google/android/gms`, Firebase, ads, Play Core or a known tracker — the
+same list the store's `index-policy.json` uses. CI runs it on the debug build and the release
+workflow runs it before publishing.
 
 ## CI
 
@@ -337,6 +327,12 @@ plugins {
 `scripts/check-permissions.sh` is the guard that matters — it fails the build if the manifest ever
 declares a permission beyond `INTERNET` and `ACCESS_NETWORK_STATE`. `docs/GITHUB-WORKFLOW.md` records
 why the GitHub tooling stays outside the app, and the permission matrix for a GitHub App.
+
+## Releasing
+
+`docs/RELEASE.md` has the whole path: the keystore, the four CI secrets, and the tag that produces a
+signed APK attached to a GitHub Release. The store index refuses debug builds, so a release is the
+only artifact that can be published. `LICENSE` is Apache-2.0, matching the suite.
 
 ## Tests
 

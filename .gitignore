@@ -9,3 +9,8 @@ captures/
 *.apk
 *.aab
 *.keystore
+
+# Signing material never belongs in the repository.
+keystore.properties
+*.jks
+*.keystore

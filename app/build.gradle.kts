@@ -1,6 +1,18 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+// Signing secrets never live in the repository. Locally they sit in keystore.properties, which is
+// gitignored; in CI the workflow writes the same file from repository secrets before building.
+val keystoreProperties = Properties()
+val keystoreFile = rootProject.file("keystore.properties")
+if (keystoreFile.exists()) {
+    FileInputStream(keystoreFile).use { keystoreProperties.load(it) }
+}
+val hasReleaseKey = keystoreProperties.containsKey("storeFile")
 
 android {
     namespace = "com.nijatva.ai"
@@ -10,16 +22,30 @@ android {
         applicationId = "com.nijatva.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // Keep these in step with the label the app shows in Settings. The store index refuses a
+        // version code that goes backwards, so this number only ever increases.
+        versionCode = 30
+        versionName = "0.22.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            // Minification stays off until a release has been run on a device: a shrunken build that
+            // nobody has tested is a worse trade than a slightly larger APK.
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signing is deliberately not committed. Add your own keystore here, or build
-            // with `./gradlew assembleDebug` until the suite keystore is wired in.
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else null
         }
     }
 

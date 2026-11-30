@@ -54,7 +54,7 @@ repository before writing anything, then work task by task.
 - `CloudAssistant` — OpenAI-compatible streaming client, bring-your-own key, already working.
 - `Prompts` — the system prompts per mode. Keep them in one place.
 - Constraints that are not negotiable: `minSdk 26`, `targetSdk 35`, **no Google Play Services, no
-  Firebase, no analytics, no telemetry**; the `no-gms-check` Gradle plugin must pass; no
+  Firebase, no analytics, no telemetry**; `scripts/check-no-gms.sh` must pass; no
   dependency may pull AndroidX into this module; APK must stay small; all user text stays on the
   device.
 
@@ -159,7 +159,7 @@ previous one passes.
    no network and no key.
 2. No new permission beyond `INTERNET` and `ACCESS_NETWORK_STATE`. No `WRITE_EXTERNAL_STORAGE`,
    no `RECORD_AUDIO`, no `POST_NOTIFICATIONS`.
-3. No Play Services, no Firebase, no crash reporting, no analytics. `no-gms-check` must pass.
+3. No Play Services, no Firebase, no crash reporting, no analytics. `scripts/check-no-gms.sh` must pass.
 4. No silent fallback, no fake progress, no button that does nothing.
 5. Model files stay in `filesDir/models/`, verified by SHA-256 before first use.
 6. Everything the user types stays on the device. A model download is the only network traffic

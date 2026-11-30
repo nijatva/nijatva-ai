@@ -1,0 +1,8 @@
+Nijatva AI
+Copyright 2026 Vasudev Work
+
+This product is licensed under the Apache License, Version 2.0. The full text is in LICENSE.
+
+The app bundles no third-party code: it uses only the Android framework and the suite's own
+signature kit. Model files are not part of this repository or the APK; each one is downloaded by the
+user from its publisher, under that publisher's licence, which the app shows before the download.
