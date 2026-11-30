@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The Appearance and Developer screens come from the suite's shared kit, which is not on a
+      # public repository yet, so CI publishes it to the local Maven cache first.
+      - name: Signature kit
+        run: |
+          git clone --depth 1 https://github.com/nijatva/nijatva-core.git ../nijatva-core
+          cd ../nijatva-core
+          ./gradlew :signature:publishToMavenLocal --no-daemon
+
+      - name: Permissions guard
+        run: ./scripts/check-permissions.sh
+
+      - name: Unit tests
+        run: gradle test --no-daemon --console=plain
+
+      - name: Debug APK
+        run: gradle assembleDebug --no-daemon --console=plain
+
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nijatva-ai-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

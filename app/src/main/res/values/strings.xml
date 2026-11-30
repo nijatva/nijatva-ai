@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nijatva AI</string>
+    <string name="badge_on_device">On-device</string>
+
+    <string name="mode_summarise">Summarise</string>
+    <string name="mode_bullets">Bullets</string>
+    <string name="mode_clean">Clean</string>
+    <string name="mode_shorten">Shorten</string>
+    <string name="mode_reply">Reply</string>
+    <string name="mode_actions">Actions</string>
+
+    <string name="mode_summarise_hint">Keeps the strongest sentences, in their original order.</string>
+    <string name="mode_bullets_hint">The same points, as short bullets.</string>
+    <string name="mode_clean_hint">Fixes spacing, punctuation and capitals.</string>
+    <string name="mode_shorten_hint">Cuts filler and keeps the sense.</string>
+    <string name="mode_reply_hint">A draft to edit before you send it.</string>
+    <string name="mode_actions_hint">Pulls out the things that need doing.</string>
+
+    <string name="hint_input">Paste or type text here. Nothing leaves this device.</string>
+    <string name="run">Run</string>
+    <string name="clear">Clear</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="share">Share</string>
+    <string name="save_notes">Save to Notes</string>
+    <string name="shorter">Shorter</string>
+    <string name="result_label">Result</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+    <string name="chars">%1$d characters</string>
+    <string name="empty_input">Type or paste some text first.</string>
+    <string name="nothing_to_share">Nothing to share yet.</string>
+    <string name="footer_note">Runs on this device. No internet permission, no accounts, no analytics.</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty">Nothing here yet. Every run is saved on this device, nowhere else.</string>
+    <string name="clear_history">Clear history</string>
+    <string name="history_cleared">History cleared.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="developer">Developer</string>
+    <string name="how_it_works">How this works</string>
+    <string name="how_it_works_body">Nijatva AI does not download a model and does not call a server. Every result comes from rules inside the app: sentence scoring for summaries and bullets, phrase lists for shortening, pattern matching for reply drafts.\n\nThat keeps it small, instant and fully offline. It also means the app will not invent facts, answer general questions or translate. It works on the text in front of it, and nothing else.\n\nIf you want a reply, treat it as a skeleton: the words are yours to change before you send.</string>
+    <string name="suite_line">Part of the Nijatva suite: small, single-purpose apps without Google Play Services, accounts, ads or analytics.</string>
+    <string name="no_result">Nothing to pull out of this text.</string>
+    <string name="appearance_sub">Theme, accent and dark mode</string>
+
+    <string name="working">Working…</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="delete">Delete</string>
+
+    <string name="engine_title">AI engine</string>
+    <string name="engine_rules">Rules on this device</string>
+    <string name="engine_rules_note">No network, no model, no key. Six fixed jobs, instant, works in airplane mode.</string>
+    <string name="engine_device">On-device model</string>
+    <string name="engine_device_note">Download a model once, then run it here. No network after the download, and no key.</string>
+    <string name="engine_cloud">Cloud API</string>
+    <string name="engine_cloud_note">Your own key, any OpenAI-compatible endpoint. Best quality, needs internet.</string>
+    <string name="engine_footnote">The engine you pick is used for every run. The rules stay available as the fallback when a model is missing or a key is wrong.</string>
+
+    <string name="models_title">Models</string>
+    <string name="models_intro">Download a model once. It stays in the app\'s private storage and never leaves the phone.</string>
+    <string name="models_note">Every file is checked against its SHA-256 before it is used. A download that does not match is deleted, not loaded.</string>
+    <string name="model_downloaded">Downloaded</string>
+    <string name="model_not_downloaded">Not downloaded</string>
+    <string name="model_downloading">Downloading</string>
+    <string name="model_verifying">Verifying…</string>
+    <string name="model_failed">Download failed</string>
+    <string name="model_download">Download</string>
+    <string name="model_cancel">Cancel</string>
+    <string name="model_use">Use this model</string>
+    <string name="model_in_use">In use</string>
+    <string name="model_now_in_use">This model is now in use.</string>
+    <string name="model_ready">Model downloaded and verified.</string>
+    <string name="model_hash_failed">The file did not match its hash and was deleted. Try again.</string>
+    <string name="model_delete_ask">Delete %1$s? You can download it again later.</string>
+    <string name="runtime_linked">Inference runtime linked.</string>
+    <string name="runtime_missing">This build has no inference runtime yet: the file downloads and verifies, but nothing can read it until the runtime is linked.</string>
+
+    <string name="cloud_title">Cloud API</string>
+    <string name="cloud_intro">Any OpenAI-compatible endpoint: OpenAI, Sarvam, OpenRouter, a vLLM box, or Ollama on your LAN.</string>
+    <string name="field_base_url">Base URL</string>
+    <string name="field_base_url_hint">https://api.openai.com/v1</string>
+    <string name="field_model">Model</string>
+    <string name="field_model_hint">gpt-4o-mini</string>
+    <string name="field_key">API key</string>
+    <string name="field_key_hint">sk-…</string>
+    <string name="cleartext_warning">This is a plain http:// address. Your key travels unencrypted — only do this on a network you trust.</string>
+    <string name="key_saved">key saved</string>
+    <string name="key_missing">no key yet</string>
+    <string name="key_note">The key is encrypted with a key held in AndroidKeyStore and sent only to the endpoint above. There is no Nijatva server in the middle.</string>
+    <string name="test_connection">Test</string>
+    <string name="test_running">Testing…</string>
+    <string name="test_ok">Connected.</string>
+    <string name="test_empty">Connected, but the model returned nothing.</string>
+
+    <string name="licence_title">Licence</string>
+    <string name="licence_ask">%1$s comes with its own licence terms. Read them before you download.</string>
+    <string name="licence_open">Read licence</string>
+    <string name="licence_accept">Accept and download</string>
+    <string name="licence_declined">Download cancelled.</string>
+    <string name="licence_no_browser">No browser to open the licence. The terms are in the model\'s page on Hugging Face.</string>
+    <string name="licence_line">Licence: %1$s</string>
+
+    <string name="ask_anything">Ask anything…</string>
+    <string name="home_subtitle">Summarise, rewrite, shorten or draft — all on this phone.</string>
+    <string name="new_chat">New chat</string>
+    <string name="recent_chats">Recent chats</string>
+    <string name="no_recent">Nothing yet. Your runs appear here.</string>
+    <string name="stop">Stop</string>
+    <string name="retry">Retry</string>
+    <string name="thinking">Working…</string>
+    <string name="mode_label">Mode</string>
+    <string name="suggestions">Try one</string>
+    <string name="no_recogniser">No speech recogniser on this device.</string>
+    <string name="voice_prompt">Speak your text</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="appearance_system">System</string>
+    <string name="data_section">Data and privacy</string>
+    <string name="about_section">About</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="engine_value">Engine: %1$s</string>
+    <string name="clear_history_ask">Delete every saved run on this device?</string>
+    <string name="more_themes">More themes</string>
+    <string name="history_count">%1$d saved</string>
+
+    <string name="library_title">Library</string>
+    <string name="library_empty">Nothing saved yet. Every answer is kept here.</string>
+    <string name="search_hint">Search runs</string>
+    <string name="tab_all">All</string>
+    <string name="tab_starred">Starred</string>
+    <string name="tab_projects">Projects</string>
+    <string name="project_new">New project</string>
+    <string name="project_name">Project name</string>
+    <string name="no_project">No project</string>
+    <string name="move_to_project">Move to project</string>
+    <string name="rename">Rename</string>
+    <string name="star">Star</string>
+    <string name="unstar">Unstar</string>
+    <string name="starred">Starred.</string>
+    <string name="moved">Moved.</string>
+    <string name="deleted">Deleted.</string>
+    <string name="read_aloud">Read aloud</string>
+    <string name="no_speech">No speech engine on this device.</string>
+    <string name="attach_file">Attach a file</string>
+    <string name="attach_failed">That file could not be opened.</string>
+    <string name="attach_empty">That file is empty.</string>
+    <string name="add_something">Add or choose</string>
+
+    <string name="sheet_camera">Camera</string>
+    <string name="sheet_photos">Photos</string>
+    <string name="sheet_files">Files</string>
+    <string name="sheet_think">Think harder</string>
+    <string name="sheet_title">Add to the message</string>
+    <string name="image_attached">Image attached</string>
+    <string name="remove">Remove</string>
+    <string name="image_needs_cloud">Reading an image needs the Cloud engine. Switch engine, or attach a text file instead.</string>
+    <string name="camera_failed">No camera app answered.</string>
+    <string name="image_failed">That image could not be read.</string>
+    <string name="vision_sent">Sent with the image.</string>
+
+    <string name="fast_answers">Fast answers</string>
+    <string name="fast_answers_note">Skips the reasoning phase on providers that have one.</string>
+
+    <string name="mode_chat">Ask</string>
+    <string name="mode_chat_hint">A direct answer to your message.</string>
+
+    <string name="switch_model">Switch to %1$s</string>
+    <string name="vision_note">glm5.3-flash, gemma4 and deepseekv4.1-flash-1017 accept images on Sarvam. sarvam-105b does not.</string>
+
+    <string name="check_model">Check the model</string>
+    <string name="checking">Checking…</string>
+
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+
+    <string name="provider_new">New provider</string>
+    <string name="provider_remove_ask">Remove %1$s? Its saved key is deleted too.</string>
+
+    <string name="search_chats">Search chats</string>
+    <string name="export">Export as Markdown</string>
+    <string name="exported">Saved.</string>
+    <string name="nothing_to_export">Nothing to export.</string>
+
+    <string name="discover">Discover models</string>
+    <string name="discover_hint">Search Hugging Face for GGUF models</string>
+    <string name="discover_searching">Searching…</string>
+    <string name="discover_loading_files">Reading the repository…</string>
+    <string name="discover_failed">Could not reach Hugging Face. Check your connection.</string>
+    <string name="discover_empty">No GGUF repositories for that search.</string>
+    <string name="discover_count">%1$d repositories</string>
+    <string name="discover_no_gguf">That repository has no .gguf files.</string>
+    <string name="discover_added">Added. Open Models to download it.</string>
+
+    <string name="model_fits">Fits this phone</string>
+    <string name="model_too_big">Needs about %2$s of RAM; this phone has %1$s</string>
+    <string name="model_too_big_title">This phone may not run it</string>
+    <string name="model_too_big_ask">This model needs about %2$s of RAM and this phone has %1$s. It may fail to load. Add it anyway?</string>
+    <string name="add_anyway">Add anyway</string>
+
+    <string name="purpose_hindi">Best for Hindi and Hinglish</string>
+    <string name="purpose_smallest">Smallest and fastest</string>
+    <string name="purpose_balanced">Balanced, runs on most phones</string>
+    <string name="purpose_quality">Best quality a phone can hold</string>
+    <string name="purpose_custom">Added by you</string>
+
+    <string name="engine_auto">Auto</string>
+    <string name="engine_auto_note">Picks the provider and model for each message from the ones you saved, and says why.</string>
+
+    <string name="scheduled">Scheduled</string>
+    <string name="scheduled_note">Reminders are not built yet. They need a notification permission and an alarm; that is a later version, not a hidden button.</string>
+    <string name="plugins">Plugins</string>
+    <string name="plugins_note">Plugins need a tool runtime and a backend. This app talks to your own provider directly, so there is nothing to plug into yet.</string>
+    <string name="see_all">See all…</string>
+    <string name="chat_short">Chat</string>
+    <string name="think_harder">Think harder</string>
+    <string name="think_on">Reasoning on for the next message.</string>
+    <string name="think_off">Fast answers for the next message.</string>
+    <string name="on">on</string>
+    <string name="menu">Open the menu</string>
+
+    <string name="instructions">Custom instructions</string>
+    <string name="instructions_note">Told to the model before every message. Keep it short: language, tone, and what to never do.</string>
+    <string name="instructions_hint">Answer in Hinglish. Keep it under five lines. Never invent numbers.</string>
+
+    <string name="regenerate">Regenerate</string>
+    <string name="edit_question">Edit the question</string>
+    <string name="resend">Send again</string>
+    <string name="back">Back</string>
+    <string name="usage">Usage</string>
+    <string name="usage_totals">On this phone</string>
+    <string name="usage_runs">%1$d runs, %2$d failed</string>
+    <string name="usage_average">Average %1$d ms per run</string>
+    <string name="usage_text">%1$d characters in, %2$d out</string>
+    <string name="usage_failed">failed</string>
+    <string name="usage_empty">No runs recorded yet.</string>
+    <string name="usage_note">Time and characters only. A client cannot see the provider\'s billing, so no token count or cost is invented here.</string>
+    <string name="usage_clear_ask">Clear the usage record? The conversations stay.</string>
+</resources>

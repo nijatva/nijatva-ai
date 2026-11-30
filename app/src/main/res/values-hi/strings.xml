@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">निजत्व AI</string>
+    <string name="badge_on_device">डिवाइस पर</string>
+
+    <string name="mode_summarise">सारांश</string>
+    <string name="mode_bullets">बिंदु</string>
+    <string name="mode_clean">साफ़ करें</string>
+    <string name="mode_shorten">छोटा करें</string>
+    <string name="mode_reply">जवाब</string>
+    <string name="mode_actions">काम</string>
+
+    <string name="mode_summarise_hint">सबसे मज़बूत वाक्य, उसी क्रम में रखता है।</string>
+    <string name="mode_bullets_hint">वही बातें, छोटे बिंदुओं में।</string>
+    <string name="mode_clean_hint">स्पेस, विराम-चिह्न और बड़े अक्षर ठीक करता है।</string>
+    <string name="mode_shorten_hint">भरती हटाता है, अर्थ बनाए रखता है।</string>
+    <string name="mode_reply_hint">भेजने से पहले बदलने के लिए एक मसौदा।</string>
+    <string name="mode_actions_hint">जो काम करने हैं, उन्हें अलग करता है।</string>
+
+    <string name="hint_input">यहाँ टेक्स्ट चिपकाइए या लिखिए। कुछ भी इस डिवाइस से बाहर नहीं जाता।</string>
+    <string name="run">चलाएँ</string>
+    <string name="clear">हटाएँ</string>
+    <string name="copy">कॉपी</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="share">साझा करें</string>
+    <string name="save_notes">नोट्स में सहेजें</string>
+    <string name="shorter">और छोटा</string>
+    <string name="result_label">परिणाम</string>
+    <string name="history">इतिहास</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="chars">%1$d अक्षर</string>
+    <string name="empty_input">पहले कुछ टेक्स्ट लिखिए या चिपकाइए।</string>
+    <string name="nothing_to_share">अभी साझा करने के लिए कुछ नहीं है।</string>
+    <string name="footer_note">यह डिवाइस पर चलता है। इंटरनेट की अनुमति नहीं, खाता नहीं, विश्लेषण नहीं।</string>
+
+    <string name="history_title">इतिहास</string>
+    <string name="history_empty">अभी यहाँ कुछ नहीं है। हर बार का परिणाम इसी डिवाइस पर सहेजा जाता है।</string>
+    <string name="clear_history">इतिहास हटाएँ</string>
+    <string name="history_cleared">इतिहास हट गया।</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="appearance">रूप-रंग</string>
+    <string name="developer">डेवलपर</string>
+    <string name="how_it_works">यह कैसे काम करता है</string>
+    <string name="how_it_works_body">निजत्व AI कोई मॉडल डाउनलोड नहीं करता और किसी सर्वर को नहीं बुलाता। हर परिणाम ऐप के अंदर लिखे नियमों से आता है: सारांश और बिंदुओं के लिए वाक्य-स्कोरिंग, छोटा करने के लिए वाक्यांश-सूची, और जवाब के मसौदे के लिए पैटर्न मिलान।\n\nइससे यह छोटा, तुरंत और पूरी तरह ऑफ़लाइन रहता है। इसका यह भी मतलब है कि ऐप तथ्य नहीं गढ़ेगा, सामान्य सवालों के जवाब नहीं देगा और अनुवाद नहीं करेगा। यह सामने रखे टेक्स्ट पर काम करता है, बस।\n\nजवाब को ढाँचा मानिए: भेजने से पहले शब्द आपके हैं।</string>
+    <string name="suite_line">निजत्व सूट का हिस्सा: छोटे, एक-काम के ऐप, बिना Google Play Services, बिना खाते, बिना विज्ञापन, बिना विश्लेषण।</string>
+    <string name="no_result">इस टेक्स्ट से निकालने के लिए कुछ नहीं मिला।</string>
+    <string name="appearance_sub">थीम, एक्सेंट रंग और डार्क मोड</string>
+
+    <string name="working">चल रहा है…</string>
+    <string name="save">सहेजें</string>
+    <string name="saved">सहेजा गया</string>
+    <string name="delete">हटाएँ</string>
+
+    <string name="engine_title">AI इंजन</string>
+    <string name="engine_rules">डिवाइस पर नियम</string>
+    <string name="engine_rules_note">न नेटवर्क, न मॉडल, न कुंजी। छह तय काम, तुरंत, हवाई जहाज़ मोड में भी।</string>
+    <string name="engine_device">डिवाइस पर मॉडल</string>
+    <string name="engine_device_note">एक बार मॉडल डाउनलोड कीजिए, फिर यहीं चलाइए। डाउनलोड के बाद नेटवर्क नहीं, कुंजी नहीं।</string>
+    <string name="engine_cloud">क्लाउड API</string>
+    <string name="engine_cloud_note">अपनी कुंजी, कोई भी OpenAI-संगत एंडपॉइंट। सबसे अच्छी गुणवत्ता, इंटरनेट चाहिए।</string>
+    <string name="engine_footnote">आपका चुना इंजन हर बार इस्तेमाल होता है। मॉडल न हो या कुंजी गलत हो तो नियम फ़ॉलबैक की तरह मौजूद रहते हैं।</string>
+
+    <string name="models_title">मॉडल</string>
+    <string name="models_intro">मॉडल एक बार डाउनलोड कीजिए। यह ऐप की निजी स्टोरेज में रहता है और फ़ोन से बाहर नहीं जाता।</string>
+    <string name="models_note">हर फ़ाइल इस्तेमाल से पहले उसके SHA-256 से जाँची जाती है। मेल न खाने वाला डाउनलोड हटा दिया जाता है, चलाया नहीं जाता।</string>
+    <string name="model_downloaded">डाउनलोड हो गया</string>
+    <string name="model_not_downloaded">डाउनलोड नहीं हुआ</string>
+    <string name="model_downloading">डाउनलोड हो रहा है</string>
+    <string name="model_verifying">जाँच हो रही है…</string>
+    <string name="model_failed">डाउनलोड विफल</string>
+    <string name="model_download">डाउनलोड</string>
+    <string name="model_cancel">रद्द करें</string>
+    <string name="model_use">यही मॉडल चुनें</string>
+    <string name="model_in_use">इस्तेमाल में</string>
+    <string name="model_now_in_use">अब यही मॉडल इस्तेमाल हो रहा है।</string>
+    <string name="model_ready">मॉडल डाउनलोड और सत्यापित हो गया।</string>
+    <string name="model_hash_failed">फ़ाइल अपने हैश से मेल नहीं खाई और हटा दी गई। फिर कोशिश कीजिए।</string>
+    <string name="model_delete_ask">%1$s हटाएँ? बाद में फिर डाउनलोड कर सकते हैं।</string>
+    <string name="runtime_linked">इन्फ़रेंस रनटाइम जुड़ा हुआ है।</string>
+    <string name="runtime_missing">इस बिल्ड में इन्फ़रेंस रनटाइम अभी नहीं है: फ़ाइल डाउनलोड और सत्यापित होती है, पर रनटाइम जुड़ने तक उसे पढ़ने वाला कोई नहीं।</string>
+
+    <string name="cloud_title">क्लाउड API</string>
+    <string name="cloud_intro">कोई भी OpenAI-संगत एंडपॉइंट: OpenAI, Sarvam, OpenRouter, vLLM, या आपके LAN पर Ollama।</string>
+    <string name="field_base_url">बेस URL</string>
+    <string name="field_base_url_hint">https://api.openai.com/v1</string>
+    <string name="field_model">मॉडल</string>
+    <string name="field_model_hint">gpt-4o-mini</string>
+    <string name="field_key">API कुंजी</string>
+    <string name="field_key_hint">sk-…</string>
+    <string name="cleartext_warning">यह सादा http:// पता है। आपकी कुंजी बिना एन्क्रिप्शन जाती है — सिर्फ़ भरोसेमंद नेटवर्क पर ऐसा कीजिए।</string>
+    <string name="key_saved">कुंजी सहेजी गई</string>
+    <string name="key_missing">अभी कुंजी नहीं</string>
+    <string name="key_note">कुंजी AndroidKeyStore में रखी कुंजी से एन्क्रिप्ट होती है और सिर्फ़ ऊपर दिए एंडपॉइंट को जाती है। बीच में कोई निजत्व सर्वर नहीं है।</string>
+    <string name="test_connection">जाँचें</string>
+    <string name="test_running">जाँच हो रही है…</string>
+    <string name="test_ok">जुड़ गया।</string>
+    <string name="test_empty">जुड़ गया, पर मॉडल ने कुछ नहीं लौटाया।</string>
+
+    <string name="licence_title">लाइसेंस</string>
+    <string name="licence_ask">%1$s के अपने लाइसेंस नियम हैं। डाउनलोड से पहले उन्हें पढ़ लीजिए।</string>
+    <string name="licence_open">लाइसेंस पढ़ें</string>
+    <string name="licence_accept">स्वीकार करें और डाउनलोड करें</string>
+    <string name="licence_declined">डाउनलोड रद्द किया गया।</string>
+    <string name="licence_no_browser">लाइसेंस खोलने के लिए कोई ब्राउज़र नहीं मिला। नियम मॉडल के Hugging Face पेज पर हैं।</string>
+    <string name="licence_line">लाइसेंस: %1$s</string>
+
+    <string name="ask_anything">कुछ भी पूछिए…</string>
+    <string name="home_subtitle">सारांश, पुनर्लेखन, छोटा करना या मसौदा — सब इसी फ़ोन पर।</string>
+    <string name="new_chat">नई चैट</string>
+    <string name="recent_chats">हाल की चैट</string>
+    <string name="no_recent">अभी कुछ नहीं। आपके रन यहाँ दिखेंगे।</string>
+    <string name="stop">रोकें</string>
+    <string name="retry">फिर कोशिश</string>
+    <string name="thinking">चल रहा है…</string>
+    <string name="mode_label">मोड</string>
+    <string name="suggestions">इनमें से चुनिए</string>
+    <string name="no_recogniser">इस डिवाइस पर वाक् पहचान उपलब्ध नहीं है।</string>
+    <string name="voice_prompt">अपना टेक्स्ट बोलिए</string>
+    <string name="appearance_light">लाइट</string>
+    <string name="appearance_dark">डार्क</string>
+    <string name="appearance_system">सिस्टम</string>
+    <string name="data_section">डेटा और निजता</string>
+    <string name="about_section">ऐप के बारे में</string>
+    <string name="version_label">संस्करण %1$s</string>
+    <string name="engine_value">इंजन: %1$s</string>
+    <string name="clear_history_ask">इस डिवाइस पर सहेजे सभी रन हटाएँ?</string>
+    <string name="more_themes">और थीम</string>
+    <string name="history_count">%1$d सहेजे गए</string>
+
+    <string name="library_title">लाइब्रेरी</string>
+    <string name="library_empty">अभी कुछ सहेजा नहीं गया। हर जवाब यहाँ रहता है।</string>
+    <string name="search_hint">रन खोजें</string>
+    <string name="tab_all">सभी</string>
+    <string name="tab_starred">तारांकित</string>
+    <string name="tab_projects">प्रोजेक्ट</string>
+    <string name="project_new">नया प्रोजेक्ट</string>
+    <string name="project_name">प्रोजेक्ट का नाम</string>
+    <string name="no_project">कोई प्रोजेक्ट नहीं</string>
+    <string name="move_to_project">प्रोजेक्ट में डालें</string>
+    <string name="rename">नाम बदलें</string>
+    <string name="star">तारांकित करें</string>
+    <string name="unstar">तारांकित हटाएँ</string>
+    <string name="starred">तारांकित हो गया।</string>
+    <string name="moved">डाल दिया।</string>
+    <string name="deleted">हटा दिया।</string>
+    <string name="read_aloud">पढ़कर सुनाएँ</string>
+    <string name="no_speech">इस डिवाइस पर वाक् इंजन नहीं है।</string>
+    <string name="attach_file">फ़ाइल जोड़ें</string>
+    <string name="attach_failed">वह फ़ाइल खुल नहीं सकी।</string>
+    <string name="attach_empty">वह फ़ाइल खाली है।</string>
+    <string name="add_something">जोड़ें या चुनें</string>
+
+    <string name="sheet_camera">कैमरा</string>
+    <string name="sheet_photos">फ़ोटो</string>
+    <string name="sheet_files">फ़ाइलें</string>
+    <string name="sheet_think">ज़्यादा सोचें</string>
+    <string name="sheet_title">संदेश में जोड़ें</string>
+    <string name="image_attached">तस्वीर जुड़ी</string>
+    <string name="remove">हटाएँ</string>
+    <string name="image_needs_cloud">तस्वीर पढ़ने के लिए क्लाउड इंजन चाहिए। इंजन बदलिए, या टेक्स्ट फ़ाइल जोड़िए।</string>
+    <string name="camera_failed">कोई कैमरा ऐप नहीं मिला।</string>
+    <string name="image_failed">वह तस्वीर पढ़ी नहीं जा सकी।</string>
+    <string name="vision_sent">तस्वीर के साथ भेजा गया।</string>
+
+    <string name="fast_answers">तेज़ जवाब</string>
+    <string name="fast_answers_note">जिन प्रोवाइडर में सोचने का चरण है, उसे छोड़ देता है।</string>
+
+    <string name="mode_chat">पूछें</string>
+    <string name="mode_chat_hint">आपके संदेश का सीधा जवाब।</string>
+
+    <string name="switch_model">%1$s पर स्विच करें</string>
+    <string name="vision_note">Sarvam पर glm5.3-flash, gemma4 और deepseekv4.1-flash-1017 तस्वीरें लेते हैं। sarvam-105b नहीं लेता।</string>
+
+    <string name="check_model">मॉडल जाँचें</string>
+    <string name="checking">जाँच हो रही है…</string>
+
+    <string name="pin">पिन करें</string>
+    <string name="unpin">पिन हटाएँ</string>
+
+    <string name="provider_new">नया प्रोवाइडर</string>
+    <string name="provider_remove_ask">%1$s हटाएँ? उसकी सहेजी कुंजी भी हट जाएगी।</string>
+
+    <string name="search_chats">चैट खोजें</string>
+    <string name="export">Markdown में निर्यात करें</string>
+    <string name="exported">सहेज दिया।</string>
+    <string name="nothing_to_export">निर्यात करने के लिए कुछ नहीं।</string>
+
+    <string name="discover">मॉडल खोजें</string>
+    <string name="discover_hint">Hugging Face पर GGUF मॉडल खोजें</string>
+    <string name="discover_searching">खोज हो रही है…</string>
+    <string name="discover_loading_files">रिपॉज़िटरी पढ़ी जा रही है…</string>
+    <string name="discover_failed">Hugging Face तक नहीं पहुँच सके। कनेक्शन जाँचिए।</string>
+    <string name="discover_empty">इस खोज के लिए कोई GGUF रिपॉज़िटरी नहीं।</string>
+    <string name="discover_count">%1$d रिपॉज़िटरी</string>
+    <string name="discover_no_gguf">उस रिपॉज़िटरी में कोई .gguf फ़ाइल नहीं।</string>
+    <string name="discover_added">जुड़ गया। डाउनलोड के लिए Models खोलिए।</string>
+
+    <string name="model_fits">इस फ़ोन पर चलेगा</string>
+    <string name="model_too_big">लगभग %2$s RAM चाहिए; इस फ़ोन में %1$s है</string>
+    <string name="model_too_big_title">शायद यह फ़ोन इसे न चला पाए</string>
+    <string name="model_too_big_ask">इस मॉडल को लगभग %2$s RAM चाहिए और इस फ़ोन में %1$s है। लोड न हो सकता है। फिर भी जोड़ें?</string>
+    <string name="add_anyway">फिर भी जोड़ें</string>
+
+    <string name="purpose_hindi">हिंदी और हिंग्लिश के लिए सबसे अच्छा</string>
+    <string name="purpose_smallest">सबसे छोटा और तेज़</string>
+    <string name="purpose_balanced">संतुलित, ज़्यादातर फ़ोन पर चलेगा</string>
+    <string name="purpose_quality">फ़ोन पर मिलने वाली सबसे अच्छी गुणवत्ता</string>
+    <string name="purpose_custom">आपने जोड़ा</string>
+
+    <string name="engine_auto">ऑटो</string>
+    <string name="engine_auto_note">हर संदेश के लिए आपके सहेजे प्रोवाइडर में से सबसे उपयुक्त चुनता है, और कारण भी बताता है।</string>
+
+    <string name="scheduled">निर्धारित</string>
+    <string name="scheduled_note">रिमाइंडर अभी बने नहीं हैं। उनके लिए नोटिफ़िकेशन अनुमति और अलार्म चाहिए; यह आगे के संस्करण का काम है, छिपा हुआ बटन नहीं।</string>
+    <string name="plugins">प्लगइन</string>
+    <string name="plugins_note">प्लगइन के लिए टूल रनटाइम और बैकएंड चाहिए। यह ऐप सीधे आपके प्रोवाइडर से बात करता है, इसलिए अभी जोड़ने के लिए कुछ नहीं है।</string>
+    <string name="see_all">सभी देखें…</string>
+    <string name="chat_short">चैट</string>
+    <string name="think_harder">ज़्यादा सोचें</string>
+    <string name="think_on">अगले संदेश के लिए सोचना चालू।</string>
+    <string name="think_off">अगले संदेश के लिए तेज़ जवाब।</string>
+    <string name="on">चालू</string>
+    <string name="menu">मेन्यू खोलें</string>
+
+    <string name="instructions">कस्टम निर्देश</string>
+    <string name="instructions_note">हर संदेश से पहले मॉडल को बताया जाता है। छोटा रखिए: भाषा, लहजा, और क्या कभी न करे।</string>
+    <string name="instructions_hint">हिंग्लिश में जवाब दें। पाँच पंक्तियों से कम रखें। संख्याएँ कभी न बनाएँ।</string>
+
+    <string name="regenerate">फिर से बनाएँ</string>
+    <string name="edit_question">सवाल बदलें</string>
+    <string name="resend">दोबारा भेजें</string>
+    <string name="back">वापस</string>
+    <string name="usage">उपयोग</string>
+    <string name="usage_totals">इस फ़ोन पर</string>
+    <string name="usage_runs">%1$d रन, %2$d विफल</string>
+    <string name="usage_average">औसत %1$d ms प्रति रन</string>
+    <string name="usage_text">%1$d अक्षर अंदर, %2$d बाहर</string>
+    <string name="usage_failed">विफल</string>
+    <string name="usage_empty">अभी कोई रन दर्ज नहीं।</string>
+    <string name="usage_note">सिर्फ़ समय और अक्षर। क्लाइंट प्रोवाइडर का बिल नहीं देख सकता, इसलिए यहाँ कोई टोकन या लागत नहीं बनाई जाती।</string>
+    <string name="usage_clear_ask">उपयोग का रिकॉर्ड हटाएँ? बातचीत बनी रहेगी।</string>
+</resources>

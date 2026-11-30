@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only the first frame is drawn from these; SignatureTheme takes over at runtime. -->
+    <color name="nj_window">#0B0B0C</color>
+    <color name="nj_accent">#1E7A46</color>
+</resources>
