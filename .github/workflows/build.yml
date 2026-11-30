@@ -22,14 +22,14 @@ jobs:
           java-version: '17'
 
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      # The Appearance and Developer screens come from the suite's shared kit, which is not on a
-      # public repository yet, so CI publishes it to the local Maven cache first.
       - name: Signature kit
         run: |
           git clone --depth 1 https://github.com/nijatva/nijatva-core.git ../nijatva-core
           cd ../nijatva-core
-          ./gradlew :signature:publishToMavenLocal --no-daemon
+          gradle :signature:publishToMavenLocal --no-daemon --console=plain
 
       - name: Permissions guard
         run: ./scripts/check-permissions.sh
