@@ -244,4 +244,8 @@
     <string name="read_text">तस्वीर से टेक्स्ट पढ़ें</string>
     <string name="read_text_ask">इस तस्वीर में जो भी लिखा है, उसे जैसा है वैसा ही लिखिए, पंक्तियाँ वैसी ही रखिए। तस्वीर का वर्णन न करें, कुछ जोड़ें नहीं।</string>
     <string name="read_text_needs_cloud">तस्वीर से टेक्स्ट पढ़ने के लिए विज़न मॉडल चाहिए। Cloud engine चुनकर glm5.3-flash या gemma4 चुनिए।</string>
+
+    <string name="read_text_working">तस्वीर इसी डिवाइस पर पढ़ी जा रही है…</string>
+    <string name="read_text_done">टेक्स्ट पढ़ लिया। भेजने से पहले जाँच लें।</string>
+    <string name="read_text_nothing">उस तस्वीर में पढ़ने लायक टेक्स्ट नहीं मिला।</string>
 </resources>

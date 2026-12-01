@@ -15,6 +15,8 @@ dependencyResolutionManagement {
         // Publish it once from a nijatva-core checkout:
         //   ./gradlew :signature:publishToMavenLocal
         mavenLocal()
+        // Tesseract4Android is published on JitPack, not Maven Central.
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

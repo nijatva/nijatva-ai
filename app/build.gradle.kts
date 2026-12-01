@@ -24,8 +24,8 @@ android {
         targetSdk = 35
         // Keep these in step with the label the app shows in Settings. The store index refuses a
         // version code that goes backwards, so this number only ever increases.
-        versionCode = 30
-        versionName = "0.22.0"
+        versionCode = 31
+        versionName = "0.23.0"
     }
 
     signingConfigs {
@@ -63,6 +63,11 @@ dependencies {
     // The suite's Appearance and Developer screens. Framework Java, no transitive
     // dependencies, so this app still pulls in no AndroidX and no Kotlin.
     implementation("com.nijatva:signature:1.0.0")
+
+    // On-device OCR. Chosen over ML Kit because ML Kit pulls play-services-base and
+    // play-services-basement, and the suite's store index refuses any APK carrying
+    // com/google/android/gms. Tesseract ships its own native code and no Play Services.
+    implementation("com.github.adaptech-cz:Tesseract4Android:4.9.0")
 
     // The rules are deterministic, so they are pinned down by unit tests on the JVM.
     testImplementation("junit:junit:4.13.2")

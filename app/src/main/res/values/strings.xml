@@ -244,4 +244,8 @@
     <string name="read_text">Read text from a photo</string>
     <string name="read_text_ask">Transcribe every word visible in this image exactly as written, keeping the line breaks. Do not describe the image and do not add anything.</string>
     <string name="read_text_needs_cloud">Reading text from a photo needs a vision model. Switch to the Cloud engine and pick glm5.3-flash or gemma4.</string>
+
+    <string name="read_text_working">Reading the photo on this device…</string>
+    <string name="read_text_done">Text read. Check it before you send.</string>
+    <string name="read_text_nothing">No readable text found in that photo.</string>
 </resources>

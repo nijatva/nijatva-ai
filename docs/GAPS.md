@@ -17,7 +17,7 @@ things that **block real use**, things that make it feel **unfinished**, and thi
 
 | # | Gap | What a user notices |
 |---|---|---|
-| 5 | **No OCR.** Camera and Photos only work if the model in use reads images (cloud). A text-only model refuses, correctly, but the feature feels half there. | "Why can't it read my photo?" |
+| 5 | ~~No OCR~~ — **done in 0.23.0**: Tesseract runs on the phone with English and Hindi data. | — |
 | 6 | **Only text-ish files.** `.txt`, `.md`, `.csv`, `.json`. No PDF, DOCX or XLSX — the formats people actually paste. | "It won't open my PDF." |
 | 7 | **No message actions inside a bubble** beyond Copy/Share/Save/Shorter/Read aloud/Star/Move. No edit-and-resend, no regenerate, no branching. | ChatGPT habits do not carry over. |
 | 8 | **No search inside a thread** (only across threads). | Long conversation, no way to find a line. |

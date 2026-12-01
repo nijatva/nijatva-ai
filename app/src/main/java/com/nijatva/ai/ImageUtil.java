@@ -70,4 +70,21 @@ final class ImageUtil {
         String encoded = Base64.encodeToString(jpeg.toByteArray(), Base64.NO_WRAP);
         return "data:image/jpeg;base64," + encoded;
     }
+
+    /** The other direction: the data URL we already hold, back as a Bitmap for the on-device reader. */
+    static Bitmap bitmap(String dataUrl) {
+        if (dataUrl == null) {
+            return null;
+        }
+        int comma = dataUrl.indexOf(',');
+        if (comma < 0) {
+            return null;
+        }
+        try {
+            byte[] bytes = Base64.decode(dataUrl.substring(comma + 1), Base64.DEFAULT);
+            return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+        } catch (Throwable error) {
+            return null;
+        }
+    }
 }

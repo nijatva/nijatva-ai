@@ -1508,12 +1508,44 @@ public class ChatActivity extends Activity {
      * out of an image in this build: on-device OCR is not linked, and the suite's index refuses any
      * APK that carries Google Play Services, which is what ML Kit would pull in.
      */
+    /**
+     * Reads text out of the attached photo. On-device first, because it needs no key and no network;
+     * a vision model is the fallback when the device reader finds nothing.
+     */
     private void transcribePendingImage() {
         if (pendingImage == null) {
             return;
         }
+        final String image = pendingImage;
+        if (!TesseractOcr.isBundled(this)) {
+            transcribeWithVision(image);
+            return;
+        }
+        toast(getString(R.string.read_text_working));
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final String text = TesseractOcr.extract(ChatActivity.this, ImageUtil.bitmap(image));
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (text != null) {
+                            input.setText(text);
+                            input.setSelection(input.getText().length());
+                            toast(getString(R.string.read_text_done));
+                        } else {
+                            transcribeWithVision(image);
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    /** The old path: send the image to a model that can read it. */
+    private void transcribeWithVision(String image) {
         if (!(EngineRouter.forCurrentEngine(this) instanceof CloudAssistant)) {
-            toast(getString(R.string.read_text_needs_cloud));
+            toast(getString(R.string.read_text_nothing));
             return;
         }
         input.setText(getString(R.string.read_text_ask));

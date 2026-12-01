@@ -1,7 +1,7 @@
 # Nijatva AI
 
 **A text assistant for Android that can run three ways: built-in rules, a model you download once,
-or your own cloud key.** `com.nijatva.ai` · minSdk 26 · v0.22.0
+or your own cloud key.** `com.nijatva.ai` · minSdk 26 · v0.23.0
 
 Part of the [Nijatva](https://nijatva.github.io) suite: small, single-purpose apps without
 Google Play Services, accounts, ads or analytics.
@@ -75,6 +75,16 @@ harness.
 Every model card says whether this phone can hold it: **Fits this phone**, or the RAM it needs next
 to the RAM you have. Discover asks before adding a file that is too large for the device. The check
 is `totalMem` against the model's stated requirement — a refusal, not a promise of speed.
+
+## On-device OCR
+
+`+` → **Read text from a photo** now runs on the phone: Tesseract 4.9 with English and Hindi data
+bundled in the APK (~5 MB of language data, ~20 MB of native libraries). No key, no network, no Play
+Services. If the device reader finds nothing usable, the app falls back to a vision model — and says
+which one it needs if none is set.
+
+ML Kit was rejected on purpose: it pulls `play-services-base` and `play-services-basement`, and the
+suite's store index refuses any APK whose dex contains `com/google/android/gms`.
 
 ## Discover
 

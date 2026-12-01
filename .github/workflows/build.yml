@@ -23,12 +23,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
+          # The Android Gradle plugin used here needs 8.9 or newer; pin it rather than trusting
+          # whatever the runner happens to ship.
           gradle-version: '8.9'
 
+      # The Appearance and Developer screens come from the suite's shared kit, which is not on a
+      # public repository yet, so CI publishes it to the local Maven cache first.
       - name: Signature kit
         run: |
           git clone --depth 1 https://github.com/nijatva/nijatva-core.git ../nijatva-core
           cd ../nijatva-core
+          # That repository commits no gradle wrapper, so the runner's Gradle is used.
           gradle :signature:publishToMavenLocal --no-daemon --console=plain
 
       - name: Permissions guard
