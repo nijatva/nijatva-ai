@@ -1,7 +1,7 @@
 # Nijatva AI
 
 **A text assistant for Android that can run three ways: built-in rules, a model you download once,
-or your own cloud key.** `com.nijatva.ai` · minSdk 26 · v0.23.0
+or your own cloud key.** `com.nijatva.ai` · minSdk 26 · v0.28.0
 
 Part of the [Nijatva](https://nijatva.github.io) suite: small, single-purpose apps without
 Google Play Services, accounts, ads or analytics.
@@ -200,6 +200,51 @@ is the remaining work; `docs/MODEL_BUILD_PROMPT.md` is the brief, task by task.
   and whether it failed. No token count and no cost is invented — a client cannot see the provider's
   billing, and the screen says so.
 
+## Kotlin + Compose frontend
+
+The prototype is being adopted screen by screen. the whole Compose shell from the supplied Kotlin project now lives in this module under
+`ai.nijatva.app`, and Settings → **New look (Kotlin, preview)** opens it while the Java screens are
+ported. Its answers are still demo content: wiring it to the real engine is the next step. `docs/FRONTEND-PARITY.md` maps every prototype section to its Compose file and
+says what is done and what is left.
+
+This is the point where the app stops being "framework Java only": Compose needs AndroidX, so
+`android.useAndroidX=true` and the Java-only claim is retired.
+
+## Indus endpoint (API)
+
+Settings → **Indus endpoint** takes three things: the address, the model id, and the key. The address
+is forgiving on purpose — the bare host, the version root, or the full chat endpoint all become one
+correct URL (`IndusEndpoint.normalise`, pinned by tests). The key goes into SecurePrefs, never into
+BuildConfig, so nothing secret is compiled into the APK.
+
+With an address and a key saved, the toggle in the new shell stops saying "no Indus model is ready":
+requests go to that endpoint, and the model id you typed is the one sent. Without them, the shell
+says so instead of pretending.
+
+## Indus toggle
+
+Indus is a model, not a library — there is no code to merge. The toggle in the new shell decides
+where the next request goes: to Indus on the phone once a runtime can load it, to a provider that
+serves an Indus model id, or nowhere. `Indus.route(...)` makes that choice and `Indus.explain(...)`
+says it in one plain line, so the switch never claims to be doing something it is not. Its prompt
+wrapping (no system role, a 1024-token window) is already in `Indus.wrap(...)`, ready for the day the
+runtime exists.
+
+## Studio (image generation)
+
+A prompt in, one image out, through **your own** image endpoint — nothing is generated on the phone
+and no Nijatva server is involved. Settings → **Image generation** takes a base URL, a model and a
+key, kept separate from the chat provider so changing one never breaks the other. The Studio screen
+offers three shapes (1:1, 2:3, 3:2), shows the image, and saves it as PNG through SAF.
+
+It speaks the OpenAI `/images/generations` shape, which OpenAI, LocalAI and most proxies in front of
+a local ComfyUI or Automatic1111 also speak — so the same screen works whether the endpoint is on the
+internet or on your own network.
+
+Video is not here yet: those APIs are asynchronous job queues (submit, poll, fetch), which needs its
+own runner. On-device generation is not here either, and will not be until a diffusion runtime and a
+1–2 GB model are a fair trade on a phone.
+
 ## Providers
 
 More than one endpoint can be saved — Sarvam, OpenAI, DeepSeek, Groq, Mistral, OpenRouter, a local
@@ -337,6 +382,11 @@ workflow runs it before publishing.
 `scripts/check-permissions.sh` is the guard that matters — it fails the build if the manifest ever
 declares a permission beyond `INTERNET` and `ACCESS_NETWORK_STATE`. `docs/GITHUB-WORKFLOW.md` records
 why the GitHub tooling stays outside the app, and the permission matrix for a GitHub App.
+
+## Naksha
+
+`docs/INSPIRATION-MAP.md` batata hai kiska code khula hai (aur kiska nahi), kaun sa pattern kahan se
+lena hai, aur kya cheez bina backend ke ban hi nahi sakti.
 
 ## Releasing
 

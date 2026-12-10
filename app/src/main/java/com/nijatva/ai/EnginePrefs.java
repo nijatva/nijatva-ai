@@ -26,6 +26,9 @@ final class EnginePrefs {
     private static final String KEY_CLOUD_MODEL = "cloud_model";
     private static final String KEY_API_KEY = "api_key";
     private static final String KEY_ON_DEVICE_MODEL = "on_device_model";
+    private static final String KEY_INDUS = "indus_enabled";
+    private static final String KEY_INDUS_BASE = "indus_base_url";
+    private static final String KEY_INDUS_MODEL = "indus_model";
 
     private EnginePrefs() {
     }
@@ -95,6 +98,32 @@ final class EnginePrefs {
      * Skips the reasoning phase where the provider offers one. Reasoning tokens are billed and
      * slow, and none of the six text jobs needs a chain of thought to summarise a paragraph.
      */
+    /** The Indus toggle. It changes routing, not the chat model that is already selected. */
+    static boolean indusEnabled(Context context) {
+        return prefs(context).getBoolean(KEY_INDUS, false);
+    }
+
+    static void setIndusEnabled(Context context, boolean value) {
+        prefs(context).edit().putBoolean(KEY_INDUS, value).apply();
+    }
+
+    /** Where Indus answers from, when the user has set an endpoint. */
+    static String indusBaseUrl(Context context) {
+        return prefs(context).getString(KEY_INDUS_BASE, "");
+    }
+
+    static void setIndusBaseUrl(Context context, String value) {
+        prefs(context).edit().putString(KEY_INDUS_BASE, value == null ? "" : value.trim()).apply();
+    }
+
+    static String indusModel(Context context) {
+        return prefs(context).getString(KEY_INDUS_MODEL, "");
+    }
+
+    static void setIndusModel(Context context, String value) {
+        prefs(context).edit().putString(KEY_INDUS_MODEL, value == null ? "" : value.trim()).apply();
+    }
+
     static boolean fastAnswers(Context context) {
         return prefs(context).getBoolean("fast_answers", true);
     }

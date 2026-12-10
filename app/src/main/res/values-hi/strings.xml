@@ -248,4 +248,34 @@
     <string name="read_text_working">तस्वीर इसी डिवाइस पर पढ़ी जा रही है…</string>
     <string name="read_text_done">टेक्स्ट पढ़ लिया। भेजने से पहले जाँच लें।</string>
     <string name="read_text_nothing">उस तस्वीर में पढ़ने लायक टेक्स्ट नहीं मिला।</string>
+
+    <string name="studio">स्टूडियो</string>
+    <string name="studio_prompt_hint">तस्वीर में क्या दिखना चाहिए?</string>
+    <string name="studio_generate">बनाएँ</string>
+    <string name="studio_working">बन रही है… आधा मिनट लग सकता है।</string>
+    <string name="studio_ready">%1$s, %2$s पर</string>
+    <string name="studio_not_configured">अभी इमेज कुंजी नहीं है। Settings → Image generation।</string>
+    <string name="studio_failed">तस्वीर नहीं बन सकी।</string>
+    <string name="studio_done">हो गया। सहेजें, या प्रॉम्प्ट कॉपी करके दोबारा कोशिश करें।</string>
+    <string name="studio_save">तस्वीर सहेजें</string>
+    <string name="studio_saved">सहेज दिया।</string>
+    <string name="studio_result">बनी हुई तस्वीर</string>
+    <string name="copy_prompt">प्रॉम्प्ट कॉपी करें</string>
+    <string name="image_title">इमेज जनरेशन</string>
+    <string name="image_intro">कोई भी OpenAI-जैसा इमेज एंडपॉइंट: OpenAI, LocalAI, या अपने नेटवर्क पर ComfyUI के आगे कोई प्रॉक्सी। चैट प्रोवाइडर से अलग रखा गया है।</string>
+    <string name="image_url_hint">https://api.openai.com/v1</string>
+    <string name="image_model_hint">gpt-image-1</string>
+    <string name="image_ready">तैयार: इस फ़ोन पर कुंजी सहेजी है।</string>
+    <string name="image_not_ready">अभी कुंजी नहीं है। बिना कुंजी कुछ नहीं बनेगा।</string>
+    <string name="image_note">अनुरोध इस फ़ोन से सीधे उसी एंडपॉइंट पर जाता है। Nijatva प्रॉम्प्ट या तस्वीर कभी नहीं देखता।</string>
+
+    <string name="compose_shell">नया रूप (Kotlin, प्रीव्यू)</string>
+
+    <string name="indus_title">Indus एंडपॉइंट</string>
+    <string name="indus_intro">Indus कहाँ से जवाब देगा। जो API पता मिला है वही डालिए: सिर्फ़ होस्ट, वर्ज़न रूट, या पूरा चैट एंडपॉइंट — तीनों चलेंगे।</string>
+    <string name="indus_url_hint">https://api.example.com/v1/chat/completions</string>
+    <string name="indus_model_hint">indus-1.1b</string>
+    <string name="indus_ready">तैयार: %1$s · मॉडल %2$s</string>
+    <string name="indus_not_ready">तैयार नहीं। पता और कुंजी दोनों चाहिए।</string>
+    <string name="indus_note">कुंजी इस फ़ोन पर एन्क्रिप्ट होकर रहती है, APK में नहीं। अनुरोध इसी डिवाइस से सीधे उस एंडपॉइंट पर जाता है।</string>
 </resources>

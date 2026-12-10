@@ -3,6 +3,8 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 // Signing secrets never live in the repository. Locally they sit in keystore.properties, which is
@@ -24,8 +26,12 @@ android {
         targetSdk = 35
         // Keep these in step with the label the app shows in Settings. The store index refuses a
         // version code that goes backwards, so this number only ever increases.
-        versionCode = 31
-        versionName = "0.23.0"
+        // The imported shell reads these. They stay empty on purpose: the key is entered by the
+        // user and kept in SecurePrefs, never compiled into the APK.
+        buildConfigField("String", "INDUS_API_BASE_URL", "\"\"")
+        buildConfigField("String", "INDUS_API_KEY", "\"\"")
+        versionCode = 36
+        versionName = "0.28.0"
     }
 
     signingConfigs {
@@ -54,6 +60,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    buildFeatures {
+        // The new screens are Compose; the existing Java screens stay as they are until each one is
+        // ported, so both toolkits live in this module for now.
+        compose = true
+        buildConfig = true
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
     lint {
         abortOnError = false
     }
@@ -68,6 +85,19 @@ dependencies {
     // play-services-basement, and the suite's store index refuses any APK carrying
     // com/google/android/gms. Tesseract ships its own native code and no Play Services.
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
+
+    // The new frontend. Compose is the only reason this app now depends on AndroidX at all.
+    implementation(platform("androidx.compose:compose-bom:2024.10.01"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.compose.material:material-icons-core")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     // The rules are deterministic, so they are pinned down by unit tests on the JVM.
     testImplementation("junit:junit:4.13.2")

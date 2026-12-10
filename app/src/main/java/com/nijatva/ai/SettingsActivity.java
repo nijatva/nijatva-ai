@@ -112,7 +112,7 @@ public class SettingsActivity extends Activity {
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         textParams.leftMargin = Ui.dp(this, 14);
         texts.addView(Ui.title(this, getString(R.string.app_name), 17f));
-        TextView packageLine = Ui.label(this, "com.nijatva.ai · v0.23.0");
+        TextView packageLine = Ui.label(this, "com.nijatva.ai · v0.28.0");
         packageLine.setTextSize(12f);
         LinearLayout.LayoutParams packageParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -154,6 +154,35 @@ public class SettingsActivity extends Activity {
                 }));
         card.addView(divider());
         card.addView(fastRow());
+        card.addView(divider());
+        card.addView(row(getString(R.string.compose_shell), "", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this,
+                        ai.nijatva.app.MainActivity.class));
+            }
+        }));
+        card.addView(divider());
+        card.addView(row(getString(R.string.studio), "", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, StudioActivity.class));
+            }
+        }));
+        card.addView(divider());
+        card.addView(row(getString(R.string.indus_title), "", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, IndusActivity.class));
+            }
+        }));
+        card.addView(divider());
+        card.addView(row(getString(R.string.image_title), "", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, ImageActivity.class));
+            }
+        }));
         card.addView(divider());
         card.addView(row(getString(R.string.usage), "", new View.OnClickListener() {
             @Override
@@ -358,7 +387,7 @@ public class SettingsActivity extends Activity {
         suite.setLineSpacing(Ui.dp(this, 3), 1f);
         footer.addView(suite);
 
-        TextView version = Ui.label(this, "0.23.0 (31)");
+        TextView version = Ui.label(this, "0.28.0 (36)");
         version.setTypeface(Typeface.MONOSPACE);
         version.setTextSize(11f);
         version.setGravity(Gravity.CENTER);

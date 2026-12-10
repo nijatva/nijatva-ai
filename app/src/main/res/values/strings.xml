@@ -248,4 +248,34 @@
     <string name="read_text_working">Reading the photo on this device…</string>
     <string name="read_text_done">Text read. Check it before you send.</string>
     <string name="read_text_nothing">No readable text found in that photo.</string>
+
+    <string name="studio">Studio</string>
+    <string name="studio_prompt_hint">What should the image show?</string>
+    <string name="studio_generate">Generate</string>
+    <string name="studio_working">Generating… this can take half a minute.</string>
+    <string name="studio_ready">%1$s at %2$s</string>
+    <string name="studio_not_configured">No image key yet. Settings → Image generation.</string>
+    <string name="studio_failed">The image could not be generated.</string>
+    <string name="studio_done">Done. Save it, or copy the prompt to try again.</string>
+    <string name="studio_save">Save image</string>
+    <string name="studio_saved">Saved.</string>
+    <string name="studio_result">Generated image</string>
+    <string name="copy_prompt">Copy prompt</string>
+    <string name="image_title">Image generation</string>
+    <string name="image_intro">Any OpenAI-compatible image endpoint: OpenAI, LocalAI, or a proxy in front of ComfyUI on your own network. Kept separate from the chat provider.</string>
+    <string name="image_url_hint">https://api.openai.com/v1</string>
+    <string name="image_model_hint">gpt-image-1</string>
+    <string name="image_ready">Ready: a key is saved on this phone.</string>
+    <string name="image_not_ready">No key yet. Nothing can be generated until you add one.</string>
+    <string name="image_note">The request goes from this phone straight to that endpoint. Nijatva never sees the prompt or the image.</string>
+
+    <string name="compose_shell">New look (Kotlin, preview)</string>
+
+    <string name="indus_title">Indus endpoint</string>
+    <string name="indus_intro">Where Indus answers from. Paste the API address you were given: the host, the version root, or the full chat endpoint — all three work.</string>
+    <string name="indus_url_hint">https://api.example.com/v1/chat/completions</string>
+    <string name="indus_model_hint">indus-1.1b</string>
+    <string name="indus_ready">Ready: %1$s · model %2$s</string>
+    <string name="indus_not_ready">Not ready. An address and a key are both needed.</string>
+    <string name="indus_note">The key is kept encrypted on this phone, not in the APK. Requests go from this device straight to that endpoint.</string>
 </resources>

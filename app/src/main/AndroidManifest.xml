@@ -71,6 +71,27 @@
             android:label="@string/discover" />
 
         <activity
+            android:name="ai.nijatva.app.MainActivity"
+            android:exported="false"
+            android:label="@string/compose_shell"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <activity
+            android:name=".StudioActivity"
+            android:exported="false"
+            android:label="@string/studio" />
+
+        <activity
+            android:name=".IndusActivity"
+            android:exported="false"
+            android:label="@string/indus_title" />
+
+        <activity
+            android:name=".ImageActivity"
+            android:exported="false"
+            android:label="@string/image_title" />
+
+        <activity
             android:name=".UsageActivity"
             android:exported="false"
             android:label="@string/usage" />

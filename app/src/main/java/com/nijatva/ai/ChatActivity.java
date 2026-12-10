@@ -404,6 +404,14 @@ public class ChatActivity extends Activity {
                         startActivity(new Intent(ChatActivity.this, LibraryActivity.class));
                     }
                 }));
+        panel.addView(drawerIconRow(R.drawable.ic_image, getString(R.string.studio),
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        closeDrawer();
+                        startActivity(new Intent(ChatActivity.this, StudioActivity.class));
+                    }
+                }));
         panel.addView(drawerIconRow(R.drawable.ic_folder, getString(R.string.tab_projects),
                 new View.OnClickListener() {
                     @Override
