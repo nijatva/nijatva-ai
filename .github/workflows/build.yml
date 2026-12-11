@@ -34,7 +34,9 @@ jobs:
           git clone --depth 1 https://github.com/nijatva/nijatva-core.git ../nijatva-core
           cd ../nijatva-core
           # That repository commits no gradle wrapper, so the runner's Gradle is used.
-          gradle :signature:publishToMavenLocal --no-daemon --console=plain
+          # :signature's POM depends on :logging, so both must be in the local cache.
+          gradle :logging:publishToMavenLocal :signature:publishToMavenLocal \
+            --no-daemon --console=plain
 
       - name: Permissions guard
         run: bash scripts/check-permissions.sh
