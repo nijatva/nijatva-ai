@@ -55,7 +55,7 @@ class IndusApiClient(private val config: IndusApiConfig) {
         }
         messages.put(JSONObject().apply { put("role", "user"); put("content", request.prompt) })
         return JSONObject().apply {
-            put("model", if (model.isNotBlank()) model else request.model.id)
+            put("model", config.model.ifBlank { request.model.id })
             put("messages", messages)
         }
     }
