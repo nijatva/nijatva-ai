@@ -64,6 +64,7 @@ import ai.nijatva.app.data.formatTokens
 import ai.nijatva.app.data.messageText
 import kotlinx.coroutines.delay
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.ui.draw.alpha
 
 @Composable
 fun ChatPane(

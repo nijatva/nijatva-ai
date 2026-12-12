@@ -224,9 +224,9 @@ class NijatvaViewModel(application: Application) : AndroidViewModel(application)
                 val engine = ReplyEngine(
                     request,
                     apiConfig = IndusApiConfig(
-                        baseUrl = IndusBridge.baseUrl(application),
-                        apiKey = IndusBridge.apiKey(application),
-                        model = IndusBridge.model(application),
+                        baseUrl = IndusBridge.baseUrl(getApplication()),
+                        apiKey = IndusBridge.apiKey(getApplication()),
+                        model = IndusBridge.model(getApplication()),
                     ),
                 )
                 val ai = Message.Ai(
