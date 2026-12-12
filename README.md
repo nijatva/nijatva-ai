@@ -416,3 +416,13 @@ All rights reserved until a licence is added before the first release, as with `
 The name "Nijatva" and the app icon are not covered by any code licence — a fork must use its own
 name and its own icon. The downloaded models keep their own licences: Qwen2.5 and SmolLM2 are
 Apache-2.0, and the attribution belongs in `NOTICE` when they ship.
+
+## Licence
+
+Nijatva is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of
+the License, or (at your option) any later version.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+[LICENSE](LICENSE) file for the full text.
