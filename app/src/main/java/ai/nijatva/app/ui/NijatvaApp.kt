@@ -39,6 +39,7 @@ import ai.nijatva.app.data.AppState
 import ai.nijatva.app.data.Attachment
 import ai.nijatva.app.data.Strings
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.layout.widthIn
 
 @Composable
 fun NijatvaApp(viewModel: NijatvaViewModel) {

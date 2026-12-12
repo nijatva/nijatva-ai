@@ -40,6 +40,7 @@ import ai.nijatva.app.data.Language
 import ai.nijatva.app.data.Strings
 import ai.nijatva.app.data.ThemeMode
 import ai.nijatva.app.data.displayTitle
+import androidx.compose.foundation.layout.Box
 
 @Composable
 fun Sidebar(

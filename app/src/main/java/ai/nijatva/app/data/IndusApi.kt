@@ -67,7 +67,7 @@ class IndusApiClient(private val config: IndusApiConfig) {
             throw IndusApiException("Invalid endpoint URL (${e.message}).")
         }
 
-        try {
+        return try {
             connection.requestMethod = "POST"
             connection.connectTimeout = 15000
             connection.readTimeout = 60000

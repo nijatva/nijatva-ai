@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ai.nijatva.app.data.Strings
 
 /**
  * A code canvas panel.  It is an editable text area that can be copied or saved.
